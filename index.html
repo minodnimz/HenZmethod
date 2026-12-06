@@ -12,7 +12,7 @@
 <meta name="description" content="HenZ optimizes your video right in your browser so it posts at full resolution and frame rate. No upload, no re-encode.">
 <meta name="theme-color" content="#e8e8e6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=mxbfvhlt">
+<link rel="stylesheet" href="styles.css?v=mxbgdixl">
 </head>
 <body>
 
@@ -644,16 +644,11 @@
       <p class="pay-note" id="pay-note">&nbsp;</p>
       <div id="pay-body">
         <ol class="pay-steps">
-          <li>Transfer the amount to the account below.</li>
+          <li id="pay-step1">Transfer the amount to the account below.</li>
           <li>Upload the slip or a screenshot of the transfer.</li>
           <li>We check it and turn on your plan, usually within a few hours.</li>
         </ol>
-        <dl class="pay-bank">
-          <div><dt>Bank</dt><dd id="pb-bank"></dd></div>
-          <div><dt>Account name</dt><dd id="pb-name"></dd></div>
-          <div class="pb-num"><dt>Account number</dt><dd><span id="pb-num"></span><button type="button" class="pay-copy" id="pb-copy">Copy</button></dd></div>
-          <div id="pb-branch-row"><dt>Branch</dt><dd id="pb-branch"></dd></div>
-        </dl>
+        <div id="pay-banks"></div>
         <form id="pay-form" novalidate>
           <label class="pay-file" id="pay-drop">
             <input type="file" id="pay-slip" accept="image/*,application/pdf">
@@ -671,8 +666,8 @@
   </div>
 </div>
 
-<script src="config.js?v=mxbfvhlt"></script>
-<script src="sb.min.js?v=mxbfvhlt"></script>
-<script src="henz.min.js?v=mxbfvhlt" defer></script>
+<script src="config.js?v=mxbgdixl"></script>
+<script src="sb.min.js?v=mxbgdixl"></script>
+<script src="henz.min.js?v=mxbgdixl" defer></script>
 </body>
 </html>

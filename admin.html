@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>HenZ — Admin</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=mxbfvhlt">
-<link rel="stylesheet" href="admin.css?v=mxbfvhlt">
+<link rel="stylesheet" href="styles.css?v=mxbgdixl">
+<link rel="stylesheet" href="admin.css?v=mxbgdixl">
 </head>
 <body class="admin">
 
@@ -65,11 +65,12 @@
     <section class="ad-panel ad-gap">
       <div class="ad-panel-head"><h2>Bank details &amp; prices</h2><span class="ad-dim">Shown to buyers when they upgrade</span></div>
       <form class="ad-settings" id="settings" novalidate>
+        <h3 class="ad-sub-h first">Bank accounts</h3>
+        <p class="ad-dim ad-hint">Buyers see every account here and can pay into any of them. Up to 5.</p>
+        <div id="banks" class="ad-banks"></div>
+        <button type="button" class="btn soft ad-add-bank" id="add-bank">+ Add bank</button>
+        <h3 class="ad-sub-h">Support</h3>
         <div class="ad-grid">
-          <label class="field"><input id="s-bank" placeholder=" " maxlength="80"><span>Bank</span></label>
-          <label class="field"><input id="s-name" placeholder=" " maxlength="80"><span>Account name</span></label>
-          <label class="field"><input id="s-num" placeholder=" " maxlength="40" inputmode="numeric"><span>Account number</span></label>
-          <label class="field"><input id="s-branch" placeholder=" " maxlength="80"><span>Branch (optional)</span></label>
           <label class="field ad-wide"><input id="s-mail" type="email" placeholder=" " maxlength="120"><span>Support email</span></label>
         </div>
         <h3 class="ad-sub-h">Prices</h3>
@@ -119,8 +120,8 @@
   <div class="ad-toast" id="toast" aria-live="polite"></div>
 </div>
 
-<script src="config.js?v=mxbfvhlt"></script>
-<script src="sb.min.js?v=mxbfvhlt"></script>
-<script type="module" src="admin.min.js?v=mxbfvhlt"></script>
+<script src="config.js?v=mxbgdixl"></script>
+<script src="sb.min.js?v=mxbgdixl"></script>
+<script type="module" src="admin.min.js?v=mxbgdixl"></script>
 </body>
 </html>
