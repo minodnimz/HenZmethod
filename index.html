@@ -12,7 +12,7 @@
 <meta name="description" content="HenZ optimizes your video right in your browser so it posts at full resolution and frame rate. No upload, no re-encode.">
 <meta name="theme-color" content="#e8e8e6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=mxbcm83a">
+<link rel="stylesheet" href="styles.css?v=mxbd0d4m">
 </head>
 <body>
 
@@ -192,11 +192,27 @@
 
     <div class="optimizer reveal">
       <div id="drop" class="drop" tabindex="0">
-        <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden>
+        <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" multiple hidden>
         <div class="drop-ring"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <p class="drop-title"><span class="on-desk">Drop your video here</span><span class="on-touch">Tap to choose a video</span></p>
         <p class="drop-sub"><span class="on-desk">or click to browse · </span>MP4 / MOV · H.264 or HEVC with AAC audio</p>
+        <p class="drop-pro hidden" id="drop-pro">Pro · drop several videos to optimize them together</p>
         <p class="drop-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Stays on your device — nothing is uploaded</p>
+      </div>
+
+      <div id="batch" class="batch hidden">
+        <div class="file-row">
+          <div class="file-meta">
+            <div class="file-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div><div class="fname" id="btitle">Batch</div><div class="fmeta" id="bmeta"></div></div>
+          </div>
+          <button id="bclear" class="btn soft sm">Change</button>
+        </div>
+        <ul id="blist" class="blist"></ul>
+        <button id="bgo" class="btn dark lg block">Optimize all</button>
+        <button id="ball" class="btn soft lg block hidden">Download all</button>
+        <p class="note">Post each file exactly as downloaded — no trims, sounds or filters inside the app.</p>
+        <p id="berror" class="error hidden"></p>
       </div>
 
       <div id="details" class="hidden">
@@ -210,6 +226,7 @@
 
         <div class="stats" id="stats"></div>
         <div id="health" class="health"></div>
+        <div id="hevc" class="hevc hidden"></div>
 
 
         <button id="go" class="btn dark lg block">Optimize video</button>
@@ -505,7 +522,7 @@
         <span class="badge">Most popular</span>
         <h3>Pro</h3><p class="sub">For regular creators</p>
         <div class="price"><span class="amt" data-m="4.99" data-y="3.99">$4.99</span><span class="per">/ month</span></div>
-        <ul><li>Unlimited videos</li><li>Files up to 2 GB · 4K 60 fps</li><li>Batch optimize</li><li>HEVC → H.264 helper</li></ul>
+        <ul><li>Unlimited videos</li><li>Files up to 2 GB · 4K 60 fps</li><li>Batch optimize</li><li>HEVC → H.264 export helper</li></ul>
         <button class="btn light block" data-open-login data-mode="signup" data-plan="pro" data-label="Get Pro">Get Pro</button>
       </article>
       <article class="plan reveal">
@@ -612,8 +629,8 @@
   </div>
 </div>
 
-<script src="config.js?v=mxbcm83a"></script>
-<script src="sb.min.js?v=mxbcm83a"></script>
-<script src="henz.min.js?v=mxbcm83a" defer></script>
+<script src="config.js?v=mxbd0d4m"></script>
+<script src="sb.min.js?v=mxbd0d4m"></script>
+<script src="henz.min.js?v=mxbd0d4m" defer></script>
 </body>
 </html>
