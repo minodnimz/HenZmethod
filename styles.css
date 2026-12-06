@@ -625,8 +625,33 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
   .ctable { padding: 4px 12px; }
 }
 
-/* signed-in account chip */
-.acct { display: inline-flex; align-items: center; gap: 10px; }
-.acct b { font-size: 13px; font-weight: 500; color: var(--ink2); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 720px) { .acct b { display: none; } }
+/* signed-in account: avatar + menu (minimal) */
+.acct { position: relative; display: inline-flex; align-items: center; }
+.av { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: #d2d2d7; color: #fff; display: grid; place-items: center; overflow: hidden; transition: opacity .2s, transform .3s var(--ease); }
+.av:hover { opacity: .85; }
+.av:active { transform: scale(.94); }
+.av:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+.av.lg { width: 64px; height: 64px; cursor: default; margin-bottom: 10px; }
+.av.lg:hover { opacity: 1; }
+.av-in { width: 100%; height: 100%; display: grid; place-items: center; font-size: 14px; font-weight: 500; line-height: 1; text-transform: uppercase; background: linear-gradient(180deg, #a1a1a6, #86868b); }
+.av.lg .av-in { font-size: 26px; }
+.av-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acct-menu { position: fixed; top: 70px; right: 24px; width: 264px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px); box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 12px 40px rgba(0,0,0,.12); opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.98); transform-origin: top right; transition: opacity .18s ease, transform .25s var(--ease), visibility 0s .25s; z-index: 60; text-align: left; }
+.acct-menu.open { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .25s var(--ease); }
+.am-head { display: flex; flex-direction: column; align-items: center; padding: 18px 12px 16px; text-align: center; }
+.am-head b { max-width: 100%; font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-head > span:last-child { max-width: 100%; margin-top: 2px; font-size: 12px; color: #86868b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-group { border-radius: 12px; background: rgba(0,0,0,.035); }
+.am-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 12px; font-size: 13px; }
+.am-row + .am-row { box-shadow: inset 0 .5px 0 rgba(0,0,0,.1); }
+.am-row span { color: #86868b; }
+.am-row b { font-weight: 500; color: var(--ink); }
+.am-use { flex-wrap: wrap; }
+.am-bar { flex-basis: 100%; height: 3px; margin-top: 8px; border-radius: 999px; background: rgba(0,0,0,.08); overflow: hidden; }
+.am-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #1d1d1f; transition: width .6s var(--ease); }
+.am-link { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 11px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: #0071e3; text-decoration: none; }
+.am-link span { font-size: 17px; line-height: 1; }
+.am-link:hover { background: rgba(0,113,227,.07); }
+.am-out { display: block; width: 100%; margin-top: 2px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 13px; color: var(--ink); text-align: left; cursor: pointer; }
+.am-out:hover { background: rgba(0,0,0,.05); }
 .auth-msg.ok { background: rgba(30,140,70,.1); color: #1d6b3a; }
