@@ -12,7 +12,7 @@
 <meta name="description" content="HenZ optimizes your video right in your browser so it posts at full resolution and frame rate. No upload, no re-encode.">
 <meta name="theme-color" content="#e8e8e6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=mxbdru6h">
+<link rel="stylesheet" href="styles.css?v=mxbf5pg6">
 </head>
 <body>
 
@@ -514,20 +514,20 @@
     <div class="plans">
       <article class="plan reveal">
         <h3>Basic</h3><p class="sub">For trying it out</p>
-        <div class="price"><span class="amt" data-m="0" data-y="0">$0</span><span class="per">/ forever</span></div>
+        <div class="price"><span class="amt" data-m="0" data-y="0">$0</span><span class="per">/ forever</span></div><p class="per-note">&nbsp;</p>
         <ul><li>2 videos a day</li><li>Files up to 100 MB</li><li>Quality health check</li><li>Runs in your browser</li></ul>
         <button class="btn soft block" data-open-login data-mode="signup" data-plan="basic" data-label="Start free">Start free</button>
       </article>
       <article class="plan featured reveal">
         <span class="badge">Most popular</span>
         <h3>Pro</h3><p class="sub">For regular creators</p>
-        <div class="price"><span class="amt" data-m="4.99" data-y="3.99">$4.99</span><span class="per">/ month</span></div>
+        <div class="price"><span class="amt" data-m="4.99" data-y="47.88">$4.99</span><span class="per">/ month</span></div><p class="per-note" data-y="That's $3.99 a month, billed yearly">&nbsp;</p>
         <ul><li>Unlimited videos</li><li>Files up to 2 GB · 4K 60 fps</li><li>Batch optimize</li><li>HEVC → H.264 export helper</li></ul>
         <button class="btn light block" data-open-login data-mode="signup" data-plan="pro" data-label="Get Pro">Get Pro</button>
       </article>
       <article class="plan reveal">
         <h3>Pro+</h3><p class="sub">For studios &amp; teams</p>
-        <div class="price"><span class="amt" data-m="9.99" data-y="7.99">$9.99</span><span class="per">/ month</span></div>
+        <div class="price"><span class="amt" data-m="9.99" data-y="95.88">$9.99</span><span class="per">/ month</span></div><p class="per-note" data-y="That's $7.99 a month, billed yearly">&nbsp;</p>
         <ul><li>Everything in Pro</li><li>Files up to 4 GB · 4K 120 fps</li><li>Priority support</li><li>Early access features</li></ul>
         <button class="btn soft block" data-open-login data-mode="signup" data-plan="proplus" data-label="Get Pro+">Get Pro+</button>
       </article>
@@ -629,8 +629,50 @@
   </div>
 </div>
 
-<script src="config.js?v=mxbdru6h"></script>
-<script src="sb.min.js?v=mxbdru6h"></script>
-<script src="henz.min.js?v=mxbdru6h" defer></script>
+<!-- PAY BY BANK TRANSFER -->
+<div class="auth pay" id="pay" aria-hidden="true">
+  <div class="auth-scrim" data-close-pay></div>
+  <div class="auth-card pay-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <button class="auth-x" data-close-pay aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="auth-inner">
+      <h2 id="pay-title">Get Pro</h2>
+      <div class="pay-cycle" role="tablist">
+        <button type="button" class="on" data-pc="m">Monthly</button>
+        <button type="button" data-pc="y">Yearly</button>
+      </div>
+      <div class="pay-amt"><b id="pay-amt">—</b><span id="pay-per"></span></div>
+      <p class="pay-note" id="pay-note">&nbsp;</p>
+      <div id="pay-body">
+        <ol class="pay-steps">
+          <li>Transfer the amount to the account below.</li>
+          <li>Upload the slip or a screenshot of the transfer.</li>
+          <li>We check it and turn on your plan, usually within a few hours.</li>
+        </ol>
+        <dl class="pay-bank">
+          <div><dt>Bank</dt><dd id="pb-bank"></dd></div>
+          <div><dt>Account name</dt><dd id="pb-name"></dd></div>
+          <div class="pb-num"><dt>Account number</dt><dd><span id="pb-num"></span><button type="button" class="pay-copy" id="pb-copy">Copy</button></dd></div>
+          <div id="pb-branch-row"><dt>Branch</dt><dd id="pb-branch"></dd></div>
+        </dl>
+        <form id="pay-form" novalidate>
+          <label class="pay-file" id="pay-drop">
+            <input type="file" id="pay-slip" accept="image/*,application/pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="pay-file-label">Upload payment slip</span>
+            <small>Photo, screenshot or PDF · up to 5 MB</small>
+          </label>
+          <label class="field"><input id="pay-ref" placeholder=" " maxlength="120" autocomplete="off"><span>Reference or note (optional)</span></label>
+          <button class="btn dark lg block" id="pay-submit" type="submit">Submit slip</button>
+        </form>
+      </div>
+      <p class="auth-msg hidden" id="pay-msg"></p>
+      <p class="pay-help">Need help? <a id="pay-support" href="mailto:henzmethod@gmail.com">Contact support</a><br><span id="pay-support-txt">henzmethod@gmail.com</span></p>
+    </div>
+  </div>
+</div>
+
+<script src="config.js?v=mxbf5pg6"></script>
+<script src="sb.min.js?v=mxbf5pg6"></script>
+<script src="henz.min.js?v=mxbf5pg6" defer></script>
 </body>
 </html>

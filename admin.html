@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>HenZ — Admin</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=mxbdru6h">
-<link rel="stylesheet" href="admin.css?v=mxbdru6h">
+<link rel="stylesheet" href="styles.css?v=mxbf5pg6">
+<link rel="stylesheet" href="admin.css?v=mxbf5pg6">
 </head>
 <body class="admin">
 
@@ -41,7 +41,49 @@
   <main class="ad-main">
     <section class="ad-stats" id="stats"></section>
 
-    <section class="ad-panel">
+    <section class="ad-panel ad-gap">
+      <div class="ad-panel-head">
+        <h2>Payments <span class="ad-count hidden" id="pend-count"></span></h2>
+        <div class="ad-tools">
+          <select id="pfilter" class="ad-select">
+            <option value="pending">Waiting for review</option>
+            <option value="">All payments</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div class="ad-table-wrap">
+        <table class="ad-table">
+          <thead><tr><th>Sent</th><th>User</th><th>Plan</th><th class="num">Amount</th><th>Reference</th><th>Slip</th><th>Status</th></tr></thead>
+          <tbody id="prows"></tbody>
+        </table>
+        <p class="ad-empty hidden" id="pempty">No payments here.</p>
+      </div>
+    </section>
+
+    <section class="ad-panel ad-gap">
+      <div class="ad-panel-head"><h2>Bank details &amp; prices</h2><span class="ad-dim">Shown to buyers when they upgrade</span></div>
+      <form class="ad-settings" id="settings" novalidate>
+        <div class="ad-grid">
+          <label class="field"><input id="s-bank" placeholder=" " maxlength="80"><span>Bank</span></label>
+          <label class="field"><input id="s-name" placeholder=" " maxlength="80"><span>Account name</span></label>
+          <label class="field"><input id="s-num" placeholder=" " maxlength="40" inputmode="numeric"><span>Account number</span></label>
+          <label class="field"><input id="s-branch" placeholder=" " maxlength="80"><span>Branch (optional)</span></label>
+          <label class="field ad-wide"><input id="s-mail" type="email" placeholder=" " maxlength="120"><span>Support email</span></label>
+        </div>
+        <h3 class="ad-sub-h">Prices (LKR)</h3>
+        <div class="ad-grid four">
+          <label class="field"><input id="p-pro-m" type="number" min="1" step="1" placeholder=" "><span>Pro · monthly</span></label>
+          <label class="field"><input id="p-pro-y" type="number" min="1" step="1" placeholder=" "><span>Pro · yearly</span></label>
+          <label class="field"><input id="p-pp-m" type="number" min="1" step="1" placeholder=" "><span>Pro+ · monthly</span></label>
+          <label class="field"><input id="p-pp-y" type="number" min="1" step="1" placeholder=" "><span>Pro+ · yearly</span></label>
+        </div>
+        <div class="ad-actions"><button class="btn dark" type="submit" id="s-save">Save</button><span class="ad-dim" id="s-updated"></span></div>
+      </form>
+    </section>
+
+    <section class="ad-panel ad-gap">
       <div class="ad-panel-head">
         <h2>Users</h2>
         <div class="ad-tools">
@@ -67,8 +109,8 @@
   <div class="ad-toast" id="toast" aria-live="polite"></div>
 </div>
 
-<script src="config.js?v=mxbdru6h"></script>
-<script src="sb.min.js?v=mxbdru6h"></script>
-<script type="module" src="admin.min.js?v=mxbdru6h"></script>
+<script src="config.js?v=mxbf5pg6"></script>
+<script src="sb.min.js?v=mxbf5pg6"></script>
+<script type="module" src="admin.min.js?v=mxbf5pg6"></script>
 </body>
 </html>

@@ -691,3 +691,44 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .hevc-steps { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink); }
 .hevc-steps li { margin: 4px 0; }
 .health .hl a { color: #0071e3; }
+
+/* ---------- yearly note under prices ---------- */
+.price:has(+ .per-note) { margin-bottom: 4px; }
+.per-note { margin: 0 0 18px; min-height: 18px; font-size: 13px; color: var(--muted); transition: opacity .18s; }
+.plan.featured .per-note { color: rgba(255,255,255,.6); }
+.per-note.flip { opacity: 0; }
+
+/* ---------- pay by bank transfer ---------- */
+.pay-card { width: min(440px, 100%); }
+.pay h2 { margin-bottom: 18px; }
+.pay-cycle { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: rgba(14,14,15,.06); margin-bottom: 16px; }
+.pay-cycle button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink2); cursor: pointer; transition: background .25s, color .25s; }
+.pay-cycle button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.pay-amt { display: flex; align-items: baseline; gap: 6px; }
+.pay-amt b { font-size: 34px; letter-spacing: -.04em; font-weight: 700; }
+.pay-amt span { color: var(--muted); font-size: 14px; }
+.pay-note { margin: 2px 0 16px; font-size: 13px; color: var(--muted); min-height: 18px; }
+.pay-steps { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--ink2); line-height: 1.5; }
+.pay-steps li { padding: 2px 0; }
+.pay-bank { margin: 0 0 14px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.pay-bank > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; }
+.pay-bank > div + div { border-top: 1px solid var(--line); }
+.pay-bank dt { font-size: 13px; color: var(--muted); flex: none; }
+.pay-bank dd { margin: 0; font-size: 14px; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.pb-num dd span { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.pay-copy { flex: none; border: 0; border-radius: 999px; padding: 5px 11px; background: var(--ink); color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .3s var(--spring), background .2s; }
+.pay-copy:active { transform: scale(.94); }
+.pay-copy.done { background: #1e8c46; }
+#pay-form { display: flex; flex-direction: column; gap: 10px; }
+.pay-file { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(14,14,15,.14); cursor: pointer; text-align: center; transition: box-shadow .25s; }
+.pay-file:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pay-file.has { box-shadow: inset 0 0 0 1.5px #1e8c46; }
+.pay-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pay-file svg { width: 22px; height: 22px; color: var(--ink2); }
+.pay-file span { font-size: 14px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pay-file small { font-size: 12px; color: var(--muted); }
+.pay-help { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.pay-help a { color: var(--ink); font-weight: 600; }
+.am-until { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.pb-num dd span { white-space: nowrap; }
+@media (max-width: 420px) { .pay .auth-inner { padding: 32px 20px 24px; } .pay-bank > div { padding: 11px 12px; } }

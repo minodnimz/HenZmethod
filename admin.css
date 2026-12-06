@@ -74,3 +74,22 @@ body.admin { background: var(--ash); }
   .ad-tile b { font-size: 26px; }
   .ad-tools { width: 100%; }
 }
+
+/* payments + settings */
+.ad-gap { margin-bottom: 14px; }
+.ad-count { display: inline-block; margin-left: 6px; min-width: 22px; padding: 2px 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; text-align: center; vertical-align: middle; }
+.ad-pbtns { display: flex; gap: 6px; }
+.ad-pbtns .btn { padding: 7px 12px; font-size: 13px; }
+.ad-link { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.ad-st { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.ad-st.pending { background: #fff3d6; color: #8a5a00; }
+.ad-st.approved { background: rgba(48,181,102,.14); color: #1d6b3a; }
+.ad-st.rejected { background: rgba(224,72,77,.1); color: var(--red); }
+.ad-ref { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-settings { padding: 4px 24px 24px; }
+.ad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ad-grid.four { grid-template-columns: repeat(4, 1fr); }
+.ad-wide { grid-column: 1 / -1; }
+.ad-sub-h { margin: 20px 0 10px; font-size: 14px; color: var(--ink2); }
+.ad-actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+@media (max-width: 720px) { .ad-grid, .ad-grid.four { grid-template-columns: 1fr 1fr; } }
