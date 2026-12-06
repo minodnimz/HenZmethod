@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ivkkkbvycvhtnvfkrwul.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>HenZ — Admin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<!-- sign-in gate -->
+<div class="ad-gate" id="gate">
+  <div class="ad-gate-card">
+    <span class="mark big"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span>
+    <h1>Admin sign in</h1>
+    <p class="ad-sub" id="gate-mode"></p>
+    <form id="gate-form" novalidate>
+      <label class="field"><input type="email" id="g-email" placeholder=" " autocomplete="email" required><span>Admin email</span></label>
+      <label class="field"><input type="password" id="g-pass" placeholder=" " autocomplete="current-password" required><span>Password</span></label>
+      <button class="btn dark lg block" type="submit">Sign in</button>
+    </form>
+    <p class="ad-msg hidden" id="gate-msg"></p>
+    <a class="ad-back" href="index.html">← Back to site</a>
+  </div>
+</div>
+
+<!-- dashboard -->
+<div class="ad-app hidden" id="app">
+  <header class="ad-top">
+    <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span><span class="word"><span>Hen</span><b>Z</b></span><span class="ad-chip">Admin</span></a>
+    <div class="ad-who"><span id="who"></span><button class="btn soft sm" id="signout">Sign out</button></div>
+  </header>
+
+  <div class="ad-banner hidden" id="banner"></div>
+
+  <main class="ad-main">
+    <section class="ad-stats" id="stats"></section>
+
+    <section class="ad-panel">
+      <div class="ad-panel-head">
+        <h2>Users</h2>
+        <div class="ad-tools">
+          <label class="ad-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search" placeholder="Search email…"></label>
+          <select id="filter" class="ad-select">
+            <option value="">All plans</option>
+            <option value="basic">Basic</option>
+            <option value="pro">Pro</option>
+            <option value="proplus">Pro+</option>
+            <option value="unlimited">Unlimited</option>
+          </select>
+        </div>
+      </div>
+      <div class="ad-table-wrap">
+        <table class="ad-table">
+          <thead><tr><th>User</th><th>Plan</th><th>Joined</th><th>Last active</th><th class="num">Today</th><th>Set plan</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="ad-empty hidden" id="empty">No users match.</p>
+      </div>
+    </section>
+  </main>
+  <div class="ad-toast" id="toast" aria-live="polite"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="sb.min.js"></script>
+<script type="module" src="admin.min.js"></script>
+</body>
+</html>

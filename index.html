@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Security. All code and assets are served from this site only; the only other host
+     contacted is the account backend (connect-src). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://ivkkkbvycvhtnvfkrwul.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>HenZ — Post the quality you made</title>
+<meta name="description" content="HenZ optimizes your video right in your browser so it posts at full resolution and frame rate. No upload, no re-encode.">
+<meta name="theme-color" content="#e8e8e6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="HenZ home">
+      <span class="mark"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span>
+      <span class="word"><span>Hen</span><b>Z</b></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#home" class="on">Home</a>
+      <a href="#optimizer">Optimizer</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn ghost sm" data-open-login>Log in</button>
+      <button class="btn dark sm" data-open-login data-mode="signup">Get started</button>
+      <span class="acct hidden" id="acct"><b id="acct-email"></b><button class="btn ghost sm" id="logout">Log out</button></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="view" data-view="home">
+  <!-- HERO: centered copy + floating collage -->
+  <section class="hero">
+    <div class="cone" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="crumbs reveal"><span class="dot"></span>Export <i>›</i> Optimize <i>›</i> Post</span>
+      <h1 class="reveal split">Videos that post in the<br>quality you <em>actually made.</em></h1>
+      <p class="lead reveal">HenZ prepares your video right on your device, so it stays sharp after you post. Up to 4K and 120&nbsp;FPS. Nothing uploaded, no quality lost.</p>
+      <div class="hero-actions reveal">
+        <a href="#optimizer" class="btn dark lg">Optimize a video</a>
+        <a href="#how" class="btn outline lg">How it works <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <p class="trust reveal"><span>Free to start</span><i></i><span>No sign-up</span><i></i><span>Nothing uploaded</span></p>
+    </div>
+
+    <div class="collage" id="collage" aria-hidden="true">
+      <div class="stage">
+        <div class="cc c-video" style="--i:0;--r:4deg" data-d=".10"><div class="cc-in">
+          <div class="shot v"><span class="badge-s">4K</span><span class="cap">1080×1920 · 60 fps</span></div>
+        </div></div>
+
+        <div class="cc c-health" style="--i:1;--r:-5deg" data-d=".16"><div class="cc-in pad">
+          <p class="t">Health check</p>
+          <div class="row"><i class="g"></i>Ready to optimize</div>
+          <div class="row"><i class="g"></i>Constant 60 fps</div>
+          <div class="row"><i class="g"></i>H.264 High · 1080×1920</div>
+          <div class="row"><i class="a"></i>Tip: AAC 48 kHz stereo</div>
+        </div></div>
+
+        <div class="cc c-price" style="--i:2;--r:5deg" data-d=".22"><div class="cc-in pad">
+          <p class="t">Plans</p>
+          <div class="pcs">
+            <div class="pc"><small>Basic</small><b>$0</b><span></span><span></span></div>
+            <div class="pc dk"><small>Pro</small><b>$4.99</b><span></span><span></span></div>
+            <div class="pc"><small>Pro+</small><b>$9.99</b><span></span><span></span></div>
+          </div>
+        </div></div>
+
+        <div class="cc c-main" style="--i:3;--r:0deg" data-d=".05"><div class="cc-in">
+          <div class="bar-top"><span class="mk"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span><span class="wm"><span>Hen</span><b>Z</b></span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="pad">
+            <div class="file"><span class="fi"></span><div><b>clip_final.mp4</b><small>81.3 MB · fast start</small></div></div>
+            <div class="done">
+              <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg><span>✓</span></div>
+              <div><b>Ready to post</b><small>done on your device in 38 ms</small></div>
+            </div>
+            <div class="steps-s"><span>Quality kept</span><span>On device</span><span>Ready in seconds</span></div>
+            <div class="dlb">Download optimized video</div>
+          </div>
+        </div></div>
+
+        <div class="cc c-stats" style="--i:4;--r:5deg" data-d=".18"><div class="cc-in pad">
+          <p class="t">bm.mp4</p>
+          <div class="sg">
+            <div><small>Resolution</small><b>1080×1920</b></div>
+            <div><small>Frame rate</small><b>60 fps</b></div>
+            <div><small>Bitrate</small><b>22.8 Mbps</b></div>
+            <div><small>Audio</small><b>AAC · 48 kHz</b></div>
+          </div>
+        </div></div>
+
+        <div class="cc c-compare" style="--i:5;--r:-5deg" data-d=".24"><div class="cc-in">
+          <div class="halves"><div class="h blur"><span>Usual</span></div><div class="h"><span>HenZ</span></div></div>
+          <p class="cap2">Same clip, two results</p>
+        </div></div>
+
+        <div class="cc c-phone" style="--i:6;--r:-4deg" data-d=".12"><div class="cc-in">
+          <div class="phone"><div class="shot v2"><span class="cap">Posted · 1080p 60</span></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="works reveal">
+      <span class="works-label">Works with exports from</span>
+      <div class="marquee"><div class="track">
+        <span>CapCut</span><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Final Cut Pro</span><span>iPhone Camera</span><span>VN Editor</span>
+        <span>CapCut</span><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Final Cut Pro</span><span>iPhone Camera</span><span>VN Editor</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- EXPORT GUIDE -->
+  <section class="sheet guide">
+    <div class="sheet-head split reveal">
+      <div><span class="eyebrow">Before you optimize</span><h2><span class="thin">Export it</span> <b>right first.</b></h2></div>
+      <p>The best result starts in your editor. Pick your app to see the settings.</p>
+    </div>
+    <div class="gtabs reveal" id="gtabs" role="tablist">
+      <button class="gt on" data-app="capcut">CapCut</button>
+      <button class="gt" data-app="premiere">Premiere Pro</button>
+      <button class="gt" data-app="ae">After Effects</button>
+      <button class="gt" data-app="resolve">DaVinci Resolve</button>
+      <button class="gt" data-app="iphone">iPhone Camera</button>
+      <span class="gt-pill"></span>
+    </div>
+    <div class="gpanel reveal">
+      <div class="glist" id="glist"></div>
+      <aside class="galways">
+        <span class="eyebrow">Always</span>
+        <ul>
+          <li>1080×1920 or higher</li>
+          <li>Constant 30 or 60 fps</li>
+          <li>H.264 or HEVC, 10–30 Mbps</li>
+          <li>AAC audio, 48 kHz stereo</li>
+          <li>MP4 or MOV file</li>
+        </ul>
+        <a href="#optimizer" class="btn light block">Optimize it now</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sheet why">
+    <div class="sheet-head reveal center">
+      <span class="eyebrow">Why HenZ</span>
+      <h2><span class="thin">Fast, private,</span> <b>full quality.</b></h2>
+    </div>
+    <div class="steps three">
+      <article class="step reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><h4>Seconds, not minutes</h4><p>No upload queue. Your video is ready almost as soon as you drop it.</p></article>
+      <article class="step reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h4>Private by design</h4><p>Your file never leaves your phone or computer. Nothing to store, nothing to leak.</p></article>
+      <article class="step reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div><h4>Full quality</h4><p>Your picture stays exactly as you exported it — up to 4K and 120 fps.</p></article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sheet cta reveal">
+    <div class="beam small" aria-hidden="true"><i></i><i></i></div>
+    <h2><span class="thin">Your next post,</span><br><b>exactly as you made it.</b></h2>
+    <a href="#optimizer" class="btn light lg">Optimize a video — free</a>
+  </section>
+</div>
+<div class="view" data-view="optimizer">
+  <!-- OPTIMIZER -->
+  <section class="sheet opt">
+    <div class="sheet-head reveal">
+      <span class="eyebrow">Optimizer</span>
+      <h2><span class="thin">Drop it.</span> <b>Done.</b></h2>
+      <p>Everything happens on your device in a fraction of a second.</p>
+    </div>
+
+    <div class="optimizer reveal">
+      <div id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden>
+        <div class="drop-ring"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="drop-title"><span class="on-desk">Drop your video here</span><span class="on-touch">Tap to choose a video</span></p>
+        <p class="drop-sub"><span class="on-desk">or click to browse · </span>MP4 / MOV · H.264 or HEVC with AAC audio</p>
+        <p class="drop-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Stays on your device — nothing is uploaded</p>
+      </div>
+
+      <div id="details" class="hidden">
+        <div class="file-row">
+          <div class="file-meta">
+            <div class="file-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div>
+            <div><div id="fname" class="fname"></div><div id="fmeta" class="fmeta"></div></div>
+          </div>
+          <button id="clear" class="btn soft sm">Change</button>
+        </div>
+
+        <div class="stats" id="stats"></div>
+        <div id="health" class="health"></div>
+
+
+        <button id="go" class="btn dark lg block">Optimize video</button>
+        <p id="quota" class="quota"></p>
+
+        <div id="progress" class="progress hidden" role="status" aria-live="polite">
+          <div class="pring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="pval" cx="60" cy="60" r="52"/></svg>
+            <b id="ppct">0%</b>
+          </div>
+          <ul id="psteps" class="psteps"></ul>
+        </div>
+
+        <div id="result" class="result hidden">
+          <div class="result-head">
+            <div class="check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h3>Ready to post</h3><p id="rmeta"></p></div>
+          </div>
+          <a id="dl" class="btn dark lg block" download>Download optimized video</a>
+          <p class="note">Post it exactly as downloaded — no trims, sounds or filters inside the app.</p>
+        </div>
+
+        <p id="error" class="error hidden"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div class="view" data-view="how">
+  <!-- WALKTHROUGH -->
+  <section class="sheet walk">
+    <div class="sheet-head split reveal">
+      <div><span class="eyebrow">How it works</span><h2><span class="thin">From HenZ</span> <b>to posted.</b></h2></div>
+      <p>The whole flow, step by step: optimize here, then upload on TikTok from a computer.</p>
+    </div>
+    <div class="walk-grid reveal">
+      <ol class="wsteps" id="wsteps">
+        <li data-i="0"><span class="wn">1</span><div><b>Drop your video</b><p>Open the HenZ Optimizer and drop your export in.</p></div><i class="wbar"></i></li>
+        <li data-i="1"><span class="wn">2</span><div><b>Optimize</b><p>Tap Optimize video. It’s ready in a second, on your device.</p></div><i class="wbar"></i></li>
+        <li data-i="2"><span class="wn">3</span><div><b>Download</b><p>Save the HenZ file. On iPhone keep it in Files.</p></div><i class="wbar"></i></li>
+        <li data-i="3"><span class="wn">4</span><div><b>Open TikTok on a computer</b><p>Go to tiktok.com/upload in a desktop browser and click Select video.</p></div><i class="wbar"></i></li>
+        <li data-i="4"><span class="wn">5</span><div><b>Pick the HenZ file</b><p>Choose the file ending in _henz — not your original.</p></div><i class="wbar"></i></li>
+        <li data-i="5"><span class="wn">6</span><div><b>Post without edits</b><p>Caption, set Everyone, skip filters and sounds, then Post.</p></div><i class="wbar"></i></li>
+      </ol>
+      <div class="wstage">
+        <svg id="wsvg" class="wsvg" viewBox="0 0 960 600" data-s="0" role="img" aria-label="Animated walkthrough: optimize on HenZ, download, then upload on TikTok from a computer">
+          <defs>
+            <radialGradient id="wg1" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".45" stop-color="#8e8e92"/><stop offset="1" stop-color="#141416"/></radialGradient>
+            <filter id="wsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".14"/></filter>
+            <clipPath id="wclip"><rect x="0" y="52" width="960" height="548" rx="0"/></clipPath>
+          </defs>
+
+          <!-- browser window -->
+          <rect class="w-win" x="1" y="1" width="958" height="598" rx="20"/>
+          <rect class="w-content" x="1" y="52" width="958" height="547"/>
+          <g class="w-dots"><circle cx="26" cy="26" r="6"/><circle cx="46" cy="26" r="6"/><circle cx="66" cy="26" r="6"/></g>
+          <rect class="w-tab" x="92" y="12" width="200" height="30" rx="9"/>
+          <rect class="w-url" x="320" y="13" width="440" height="28" rx="14"/>
+          <path class="w-lock" d="M338 25.5h8v7h-8zM339.6 25.5v-2.2a2.4 2.4 0 0 1 4.8 0v2.2"/>
+          <g class="u-henz">
+            <text class="w-tabt" x="108" y="32">HenZ — Optimizer</text>
+            <text class="w-urlt" x="356" y="32">HenZ · Optimizer</text>
+          </g>
+          <g class="u-tt">
+            <text class="w-tabt" x="108" y="32">Upload — TikTok</text>
+            <text class="w-urlt" x="356" y="32">tiktok.com/upload</text>
+            <rect class="urlcover" x="352" y="17" width="200" height="20"/>
+          </g>
+          <line class="w-sep" x1="1" y1="52" x2="959" y2="52"/>
+
+          <g clip-path="url(#wclip)">
+          <!-- shared TikTok page sidebar (scenes 4–6) -->
+          <g class="ttpage">
+            <rect x="1" y="52" width="200" height="548" class="tt-side"/>
+            <rect x="24" y="80" width="88" height="14" rx="7" class="tt-bar dk"/>
+            <rect x="24" y="122" width="140" height="10" rx="5" class="tt-bar"/>
+            <rect x="24" y="148" width="120" height="10" rx="5" class="tt-bar"/>
+            <rect x="24" y="174" width="132" height="10" rx="5" class="tt-bar"/>
+            <rect x="24" y="200" width="100" height="10" rx="5" class="tt-bar"/>
+            <rect x="760" y="70" width="170" height="28" rx="14" class="tt-badge"/>
+            <text x="845" y="89" class="tt-badget">On a computer</text>
+          </g>
+
+          <!-- 1 · drop -->
+          <g class="sc" data-s="0">
+            <text x="90" y="108" class="t-eye">OPTIMIZER</text>
+            <text x="90" y="148" class="t-h"><tspan class="t-thin">Drop it.</tspan> Done.</text>
+            <rect class="s0-drop" x="230" y="186" width="500" height="300" rx="26"/>
+            <rect x="446" y="246" width="68" height="68" rx="20" class="ink"/>
+            <path d="M480 263v28m0 0-10-10m10 10 10-10M467 302h26" class="wline"/>
+            <text x="480" y="356" class="t-mid t-b">Drop your video here</text>
+            <text x="480" y="380" class="t-mid t-s">MP4 / MOV · stays on your device</text>
+            <g class="s0-ok">
+              <rect x="380" y="414" width="200" height="36" rx="18" class="card"/>
+              <circle cx="402" cy="432" r="9" class="ok"/>
+              <path d="m397.5 432.5 3 3 6-6" class="wline thin"/>
+              <text x="418" y="437" class="t-s2">Ready to optimize</text>
+            </g>
+            <g class="s0-file" filter="url(#wsh)">
+              <rect x="760" y="470" width="170" height="56" rx="14" class="card"/>
+              <rect x="772" y="482" width="32" height="32" rx="9" class="ink"/>
+              <path d="M784 491v14l11-7z" fill="#fff"/>
+              <text x="814" y="496" class="t-s2 t-b">clip.mp4</text>
+              <text x="814" y="513" class="t-xs">81.3 MB</text>
+            </g>
+          </g>
+
+          <!-- 2 · optimize -->
+          <g class="sc" data-s="1">
+            <circle cx="320" cy="320" r="92" class="s1-trk"/>
+            <circle cx="320" cy="320" r="92" class="s1-val" transform="rotate(-90 320 320)"/>
+            <text x="320" y="327" class="t-mid t-s s1-wait">Optimizing…</text>
+            <g class="s1-done">
+              <circle cx="320" cy="320" r="34" class="ok"/>
+              <path d="m304 321 11 11 21-22" class="wline fat"/>
+            </g>
+            <g class="s1-list">
+              <g style="--k:0"><circle cx="540" cy="216" r="11" class="s1-dot"/><text x="566" y="221" class="t-s2">Reading your video</text></g>
+              <g style="--k:1"><circle cx="540" cy="264" r="11" class="s1-dot"/><text x="566" y="269" class="t-s2">Checking quality</text></g>
+              <g style="--k:2"><circle cx="540" cy="312" r="11" class="s1-dot"/><text x="566" y="317" class="t-s2">Optimizing for upload</text></g>
+              <g style="--k:3"><circle cx="540" cy="360" r="11" class="s1-dot"/><text x="566" y="365" class="t-s2">Finalizing</text></g>
+              <g style="--k:4"><circle cx="540" cy="408" r="11" class="s1-dot"/><text x="566" y="413" class="t-s2">Packing your file</text></g>
+            </g>
+            <g class="s1-ready">
+              <rect x="520" y="456" width="340" height="56" rx="18" class="ink"/>
+              <circle cx="552" cy="484" r="12" class="ok"/>
+              <path d="m546 484.5 4 4 8-8" class="wline thin"/>
+              <text x="576" y="490" class="t-w t-b">Ready to post</text>
+            </g>
+          </g>
+
+          <!-- 3 · download -->
+          <g class="sc" data-s="2">
+            <g class="s2-card">
+              <rect x="260" y="130" width="440" height="270" rx="28" class="ink"/>
+              <circle cx="312" cy="186" r="22" class="ok"/>
+              <path d="m302 186.5 7 7 13-13" class="wline"/>
+              <text x="348" y="184" class="t-w t-b t-l">Ready to post</text>
+              <text x="348" y="205" class="t-xs t-wm">81.3 MB · done on your device</text>
+              <g class="s2-btn">
+                <rect x="290" y="250" width="380" height="54" rx="27" fill="#fff"/>
+                <text x="480" y="282" class="t-mid t-b">Download optimized video</text>
+              </g>
+              <text x="290" y="356" class="t-xs t-wm">Post it exactly as downloaded.</text>
+            </g>
+            <g class="s2-shelf" filter="url(#wsh)">
+              <rect x="20" y="526" width="420" height="56" rx="14" class="card"/>
+              <rect x="36" y="540" width="28" height="28" rx="8" class="ink"/>
+              <path d="M50 547v10m0 0-4-4m4 4 4-4" class="wline thin"/>
+              <text x="76" y="551" class="t-s2 t-b">clip_henz.mp4</text>
+              <rect x="76" y="561" width="250" height="6" rx="3" class="trk"/>
+              <rect x="76" y="561" width="250" height="6" rx="3" class="ink s2-fill"/>
+              <g class="s2-ok"><circle cx="360" cy="554" r="10" class="ok"/><path d="m355 554.5 3.5 3.5 7-7" class="wline thin"/><text x="376" y="559" class="t-xs">Saved</text></g>
+            </g>
+          </g>
+
+          <!-- 4 · open TikTok upload -->
+          <g class="sc" data-s="3">
+            <rect x="250" y="120" width="660" height="400" rx="24" class="tt-drop"/>
+            <circle cx="580" cy="236" r="40" class="ash"/>
+            <path d="M580 252v-30m0 0-11 11m11-11 11 11M562 260h36" class="wline dk"/>
+            <text x="580" y="314" class="t-mid t-b t-l">Select video to upload</text>
+            <text x="580" y="340" class="t-mid t-s">Or drag and drop a file</text>
+            <text x="580" y="362" class="t-mid t-xs">MP4 · 1080p or higher recommended</text>
+            <g class="s3-btn">
+              <rect x="500" y="392" width="160" height="48" rx="24" class="ink"/>
+              <text x="580" y="421" class="t-mid t-w t-b">Select video</text>
+            </g>
+          </g>
+
+          <!-- 5 · pick the HenZ file -->
+          <g class="sc" data-s="4">
+            <rect x="250" y="120" width="660" height="400" rx="24" class="tt-drop"/>
+            <g class="s4-up">
+              <rect x="300" y="250" width="560" height="96" rx="20" class="card" filter="url(#wsh)"/>
+              <rect x="324" y="274" width="48" height="48" rx="12" class="ink"/>
+              <path d="M342 290v16l13-8z" fill="#fff"/>
+              <text x="390" y="290" class="t-s2 t-b">clip_henz.mp4</text>
+              <rect x="390" y="304" width="440" height="7" rx="3.5" class="trk"/>
+              <rect x="390" y="304" width="440" height="7" rx="3.5" class="ink s4-fill"/>
+              <g class="s4-ok"><circle cx="816" cy="286" r="10" class="ok"/><path d="m811 286.5 3.5 3.5 7-7" class="wline thin"/><text x="800" y="290" class="t-xs t-end">Uploaded</text></g>
+            </g>
+            <g class="s4-dlg">
+              <rect x="1" y="52" width="958" height="548" class="scrim"/>
+              <rect x="250" y="116" width="460" height="340" rx="20" class="card" filter="url(#wsh)"/>
+              <text x="276" y="150" class="t-b">Open</text>
+              <text x="684" y="150" class="t-xs t-end">Downloads</text>
+              <rect x="268" y="172" width="424" height="46" rx="12" class="s4-row"/>
+              <rect x="268" y="222" width="424" height="46" rx="12" class="s4-row s4-pick"/>
+              <rect x="268" y="272" width="424" height="46" rx="12" class="s4-row"/>
+              <rect x="284" y="183" width="24" height="24" rx="6" class="ash"/>
+              <text x="320" y="200" class="t-s2 t-mute">clip.mp4</text><text x="676" y="200" class="t-xs t-end">Original</text>
+              <rect x="284" y="233" width="24" height="24" rx="6" class="ink"/>
+              <text x="320" y="250" class="t-s2 t-b">clip_henz.mp4</text><text x="676" y="250" class="t-xs t-end">HenZ</text>
+              <rect x="284" y="283" width="24" height="24" rx="6" class="ash"/>
+              <text x="320" y="300" class="t-s2 t-mute">draft_v2.mov</text>
+              <rect x="494" y="398" width="92" height="36" rx="18" class="card"/>
+              <text x="540" y="421" class="t-mid t-s2">Cancel</text>
+              <g class="s4-open"><rect x="596" y="398" width="96" height="36" rx="18" class="ink"/><text x="644" y="421" class="t-mid t-w t-s2 t-b">Open</text></g>
+            </g>
+          </g>
+
+          <!-- 6 · post -->
+          <g class="sc" data-s="5">
+            <rect x="250" y="84" width="220" height="400" rx="28" class="ink"/>
+            <rect x="258" y="92" width="204" height="384" rx="21" fill="url(#wg1)"/>
+            <text x="272" y="460" class="t-xs t-w">clip_henz.mp4 · 1080p 60</text>
+            <text x="510" y="104" class="t-s2 t-b">Caption</text>
+            <rect x="510" y="114" width="400" height="64" rx="14" class="ash"/>
+            <text x="528" y="152" class="t-s2">new edit — full quality ✨</text>
+            <rect x="524" y="132" width="370" height="30" class="s5-cover"/>
+            <text x="510" y="214" class="t-s2 t-b">Who can watch this video</text>
+            <rect x="510" y="224" width="400" height="46" rx="14" class="ash"/>
+            <text x="528" y="253" class="t-s2 t-b">Everyone</text>
+            <path d="m884 243 6 6 6-6" class="wline dk thin"/>
+            <g class="s5-chips">
+              <g style="--k:0"><rect x="510" y="296" width="118" height="34" rx="17" class="card"/><circle cx="530" cy="313" r="7" class="ok"/><text x="544" y="318" class="t-xs t-dk">No filters</text></g>
+              <g style="--k:1"><rect x="636" y="296" width="110" height="34" rx="17" class="card"/><circle cx="656" cy="313" r="7" class="ok"/><text x="670" y="318" class="t-xs t-dk">No trims</text></g>
+              <g style="--k:2"><rect x="754" y="296" width="156" height="34" rx="17" class="card"/><circle cx="774" cy="313" r="7" class="ok"/><text x="788" y="318" class="t-xs t-dk">No added sound</text></g>
+            </g>
+            <g class="s5-post"><rect x="510" y="410" width="180" height="52" rx="26" class="ink"/><text x="600" y="442" class="t-mid t-w t-b">Post</text></g>
+            <g class="s5-toast" filter="url(#wsh)">
+              <rect x="510" y="496" width="300" height="76" rx="22" class="ink"/>
+              <circle cx="552" cy="534" r="18" class="ok"/>
+              <path d="m544 534.5 5.5 5.5 11-11" class="wline"/>
+              <text x="582" y="530" class="t-w t-b">Posted</text>
+              <text x="582" y="551" class="t-xs t-wm">Quality kept · 1080p 60</text>
+            </g>
+          </g>
+
+          <!-- click ripple + cursor -->
+          <circle id="wrip" class="wrip" cx="0" cy="0" r="22"/>
+          <g id="wcur" class="wcur"><path d="M0 0v22l6.2-5.6 4.2 9.4 3.8-1.7-4.2-9.3H18z"/></g>
+          </g>
+        </svg>
+
+        <div class="wctrl">
+          <button id="wprev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+          <button id="wplay" aria-label="Pause"><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <button id="wnext" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sheet">
+    <div class="sheet-head split reveal">
+      <div><span class="eyebrow">The short version</span><h2><span class="thin">Four steps</span> <b>to crisp.</b></h2></div>
+      <p>No account needed to try it. No server ever sees your video.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <span class="num">01</span><h4>Export</h4><p>1080p or higher, constant 30/60 FPS, H.264 High or HEVC, AAC 48&nbsp;kHz stereo.</p>
+      </article>
+      <article class="step reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+        <span class="num">02</span><h4>Optimize</h4><p>Drop the file into HenZ. It's prepared on your device in a moment.</p>
+      </article>
+      <article class="step reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></div>
+        <span class="num">03</span><h4>Download</h4><p>Save the result. On iPhone keep it in Files — Photos may convert it.</p>
+      </article>
+      <article class="step reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/></svg></div>
+        <span class="num">04</span><h4>Post</h4><p>Upload from a desktop browser, visibility Everyone, no edits.</p>
+      </article>
+    </div>
+  </section>
+
+</div>
+<div class="view" data-view="pricing">
+  <!-- PRICING -->
+  <section class="sheet">
+    <div class="sheet-head reveal center">
+      <span class="eyebrow">Pricing</span>
+      <h2><span class="thin">Start free.</span> <b>Go Pro when ready.</b></h2>
+    </div>
+    <div class="billing reveal" role="tablist">
+      <button class="seg on" data-cycle="m">Monthly</button>
+      <button class="seg" data-cycle="y">Yearly <em>−20%</em></button>
+      <span class="seg-pill"></span>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Basic</h3><p class="sub">For trying it out</p>
+        <div class="price"><span class="amt" data-m="0" data-y="0">$0</span><span class="per">/ forever</span></div>
+        <ul><li>2 videos a day</li><li>Files up to 100 MB</li><li>Quality health check</li><li>Runs in your browser</li></ul>
+        <button class="btn soft block" data-open-login data-mode="signup">Start free</button>
+      </article>
+      <article class="plan featured reveal">
+        <span class="badge">Most popular</span>
+        <h3>Pro</h3><p class="sub">For regular creators</p>
+        <div class="price"><span class="amt" data-m="4.99" data-y="3.99">$4.99</span><span class="per">/ month</span></div>
+        <ul><li>Unlimited videos</li><li>Files up to 2 GB · 4K 60 fps</li><li>Batch optimize</li><li>HEVC → H.264 helper</li></ul>
+        <button class="btn light block" data-open-login data-mode="signup">Get Pro</button>
+      </article>
+      <article class="plan reveal">
+        <h3>Pro+</h3><p class="sub">For studios &amp; teams</p>
+        <div class="price"><span class="amt" data-m="9.99" data-y="7.99">$9.99</span><span class="per">/ month</span></div>
+        <ul><li>Everything in Pro</li><li>Files up to 4 GB · 4K 120 fps</li><li>Priority support</li><li>Early access features</li></ul>
+        <button class="btn soft block" data-open-login data-mode="signup">Get Pro+</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="sheet compare">
+    <div class="sheet-head reveal"><span class="eyebrow">Compare</span><h2><span class="thin">Every plan,</span> <b>side by side.</b></h2></div>
+    <div class="ctable reveal" role="table">
+      <div class="cr head" role="row"><span></span><b>Basic</b><b class="hl">Pro</b><b>Pro+</b></div>
+      <div class="cr" role="row"><span>Videos per day</span><i>2</i><i class="hl">Unlimited</i><i>Unlimited</i></div>
+      <div class="cr" role="row"><span>File size</span><i>100 MB</i><i class="hl">2 GB</i><i>4 GB</i></div>
+      <div class="cr" role="row"><span>Max quality</span><i>1080p 60</i><i class="hl">4K 60</i><i>4K 120</i></div>
+      <div class="cr" role="row"><span>Quality health check</span><i class="y"></i><i class="hl y"></i><i class="y"></i></div>
+      <div class="cr" role="row"><span>Runs on your device</span><i class="y"></i><i class="hl y"></i><i class="y"></i></div>
+      <div class="cr" role="row"><span>Batch optimize</span><i class="n"></i><i class="hl y"></i><i class="y"></i></div>
+      <div class="cr" role="row"><span>HEVC → H.264 helper</span><i class="n"></i><i class="hl y"></i><i class="y"></i></div>
+      <div class="cr" role="row"><span>Priority support</span><i class="n"></i><i class="hl n"></i><i class="y"></i></div>
+    </div>
+  </section>
+
+</div>
+<div class="view" data-view="faq">
+  <!-- FAQ -->
+  <section class="sheet faq">
+    <div class="sheet-head split reveal">
+      <div><span class="eyebrow">FAQ</span><h2><span class="thin">Good</span> <b>questions.</b></h2></div>
+    </div>
+    <div class="qas">
+      <details class="qa reveal"><summary>Is my video uploaded anywhere?</summary><p>No. HenZ runs entirely in your browser, so even large files work and nothing is sent to a server.</p></details>
+      <details class="qa reveal"><summary>Can I use it on my phone?</summary><p>Yes. Open HenZ in Safari or Chrome, tap the box and pick your video. Your phone does the work itself, so nothing is uploaded and it's quick even on mobile data. On iPhone, save the video to Files first and pick it from there; picking straight from Photos can hand the browser a compressed copy. The download is saved to Files (iPhone) or Downloads (Android).</p></details>
+      <details class="qa reveal"><summary>Is my video re-encoded?</summary><p>No. Your picture stays exactly as you exported it — HenZ never lowers the quality.</p></details>
+      <details class="qa reveal"><summary>Can I edit the optimized file?</summary><p>Keep your original export for editing. Post the HenZ copy exactly as downloaded — no trims, sounds or filters inside the app.</p></details>
+      <details class="qa reveal"><summary>Why should I post from a computer?</summary><p>Uploading on tiktok.com in a desktop browser sends the file exactly as you saved it. Phone apps can change a video before it's sent.</p></details>
+      <details class="qa reveal"><summary>Which browsers work?</summary><p>Recent Chrome, Edge, Safari and Firefox — on a computer, iPhone or Android.</p></details>
+      <details class="qa reveal"><summary>Do I need an account?</summary><p>No. The Basic plan works without one. Accounts are for Pro and Pro+.</p></details>
+      <details class="qa reveal"><summary>Does it always work?</summary><p>Platforms change their processing over time, so no method can promise results forever. Post the file unedited from a desktop browser for the best chance.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sheet cta reveal">
+    <div class="beam small" aria-hidden="true"><i></i><i></i></div>
+    <h2><span class="thin">Your next post,</span><br><b>exactly as you made it.</b></h2>
+    <a href="#optimizer" class="btn light lg">Optimize a video — free</a>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand"><a class="brand" href="#home"><span class="mark"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span><span class="word"><span>Hen</span><b>Z</b></span></a>
+      <p>Post the quality you made.</p>
+    </div>
+    <nav class="foot-links">
+      <div><b>Product</b><a href="#optimizer">Optimizer</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+      <div><b>Help</b><a href="#faq">FAQ</a><a href="#home">Export guide</a></div>
+    </nav>
+  </div>
+  <div class="foot-bottom"><p>© 2026 HenZ</p><p>Processed locally in your browser · Not affiliated with TikTok</p></div>
+</footer>
+
+<!-- LOGIN (frosted, monochrome) -->
+<div class="auth" id="auth" aria-hidden="true">
+  <div class="auth-scrim" data-close-login></div>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="auth-x" data-close-login aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+    <div class="auth-inner">
+      <span class="mark big"><svg viewBox="0 0 140 140"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M44 38v64"/><path d="M96 38v64"/><path d="M96 52 44 88"/></g></svg></span>
+      <h2 id="auth-title">Log into<br>your account</h2>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <label class="field">
+          <input type="email" id="a-email" placeholder=" " autocomplete="email" required>
+          <span>Email</span>
+        </label>
+        <label class="field">
+          <input type="password" id="a-pass" placeholder=" " autocomplete="current-password" required>
+          <span>Password</span>
+          <a href="#" class="forgot" id="forgot">Forgot?</a>
+        </label>
+        <label class="remember"><input type="checkbox" checked><span class="box"></span>Remember me</label>
+        <button class="btn dark lg block" type="submit" id="auth-submit">Log In</button>
+      </form>
+
+      <div class="or"><span>or continue with</span></div>
+
+      <div class="socials">
+        <button class="soc" data-provider="google" title="Continue with Google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.2 1.1 4.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9z"/></svg><span>Google</span></button>
+        <button class="soc" data-provider="discord" title="Continue with Discord"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.6A16 16 0 0 0 15.6 4.4l-.2.4a14.6 14.6 0 0 1 3.7 1.9 13.5 13.5 0 0 0-11.4 0 14.6 14.6 0 0 1 3.7-1.9l-.2-.4a16 16 0 0 0-4 1.2C4.6 9.4 3.9 13.1 4.3 16.7a16 16 0 0 0 4.9 2.5l1-1.6a10.5 10.5 0 0 1-1.6-.8l.4-.3a11.4 11.4 0 0 0 9.9 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a16 16 0 0 0 4.9-2.5c.5-4.2-.8-7.9-3.4-11.1zM9.7 14.6c-1 0-1.7-.9-1.7-2s.8-2 1.7-2 1.8.9 1.7 2c0 1.1-.8 2-1.7 2zm4.6 0c-1 0-1.7-.9-1.7-2s.8-2 1.7-2 1.8.9 1.7 2c0 1.1-.7 2-1.7 2z"/></svg><span>Discord</span></button>
+      </div>
+
+      <p class="auth-foot"><span id="auth-switch-text">Don't have an account?</span> <a href="#" id="auth-switch">Sign Up</a></p>
+      <p class="auth-msg hidden" id="auth-msg"></p>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="sb.min.js"></script>
+<script src="henz.min.js" defer></script>
+</body>
+</html>

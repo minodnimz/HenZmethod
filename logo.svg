@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <rect width="720" height="360" fill="#f2f2f0"/>
+  <!-- mark: an H whose crossbar is the diagonal of a Z -->
+  <g transform="translate(150 110)">
+    <rect width="140" height="140" rx="38" fill="#111111"/>
+    <g fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round">
+      <path d="M44 38v64"/>
+      <path d="M96 38v64"/>
+      <path d="M96 52 44 88"/>
+    </g>
+  </g>
+  <text x="326" y="207" font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Inter, sans-serif" font-size="92" letter-spacing="-3" fill="#111111"><tspan font-weight="300">Hen</tspan><tspan font-weight="800">Z</tspan></text>
+</svg>

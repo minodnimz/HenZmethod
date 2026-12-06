@@ -1,0 +1,76 @@
+/* HenZ admin — reuses variables, buttons and .field/.mark from styles.css */
+body.admin { background: var(--ash); }
+
+/* gate */
+.ad-gate { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.ad-gate-card { width: min(400px, 100%); background: var(--paper); border-radius: 32px; padding: 40px 34px 30px; box-shadow: var(--shadow); text-align: center; animation: pop .6s var(--spring) both; }
+.ad-gate-card .mark.big { margin: 0 auto 18px; }
+.ad-gate h1 { font-size: 26px; letter-spacing: -.03em; margin: 0 0 4px; }
+.ad-sub { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+.ad-gate form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.ad-msg { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(224,72,77,.08); color: var(--red); font-size: 13px; }
+.ad-back { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--muted); }
+.ad-back:hover { color: var(--ink); }
+
+/* top bar */
+.ad-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(14px, 3vw, 30px); background: rgba(251,251,250,.8); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--line); }
+.ad-chip { margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--ink); color: #fff; }
+.ad-who { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink2); }
+
+.ad-banner { margin: 14px clamp(14px, 3vw, 30px) 0; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--ink2); }
+.ad-banner code { background: var(--ash); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+
+.ad-main { max-width: 1200px; margin: 0 auto; padding: 22px clamp(14px, 3vw, 30px) 60px; }
+
+/* stats */
+.ad-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.ad-tile { background: var(--paper); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow); animation: pop .5s var(--spring) both; animation-delay: calc(var(--k) * 60ms); }
+.ad-tile small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.ad-tile b { font-size: 34px; font-weight: 700; letter-spacing: -.04em; }
+
+/* panel */
+.ad-panel { background: var(--paper); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+.ad-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 24px 14px; }
+.ad-panel-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.ad-tools { display: flex; gap: 8px; }
+.ad-search { position: relative; display: flex; align-items: center; }
+.ad-search svg { position: absolute; left: 12px; width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.ad-search input { height: 38px; padding: 0 14px 0 34px; border: 0; border-radius: 999px; background: var(--ash); font: inherit; font-size: 14px; outline: none; width: 200px; max-width: 46vw; }
+.ad-search input:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ad-select { height: 38px; padding: 0 30px 0 14px; border: 0; border-radius: 999px; background: var(--ash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%238b8b90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/18px; font: inherit; font-size: 14px; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; }
+.ad-select:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* table */
+.ad-table-wrap { overflow-x: auto; }
+.ad-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.ad-table th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ad-table th.num, .ad-table td.num { text-align: right; }
+.ad-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+.ad-table tr:last-child td { border-bottom: 0; }
+.ad-table tbody tr { transition: background .2s; }
+.ad-table tbody tr:hover { background: var(--ash); }
+.ad-user { display: flex; align-items: center; gap: 12px; }
+.ad-av { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: var(--ink); color: #fff; }
+.ad-user b { font-weight: 600; }
+.ad-role { margin-left: 8px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--ink); color: #fff; }
+.ad-dim { color: var(--muted); font-size: 13px; }
+.ad-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c9c9cc; margin-right: 7px; vertical-align: middle; }
+.ad-dot.on { background: var(--green); box-shadow: 0 0 0 3px rgba(48,181,102,.18); }
+.ad-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+.ad-badge.p-basic { background: var(--ash2); color: var(--ink2); }
+.ad-badge.p-pro { background: var(--ink); color: #fff; }
+.ad-badge.p-proplus { background: #2b2b2e; color: #fff; }
+.ad-badge.p-unlimited { background: linear-gradient(100deg, #111, #444); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.set-plan { height: 34px; font-size: 13px; }
+.ad-empty { padding: 40px; text-align: center; color: var(--muted); }
+
+/* toast */
+.ad-toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); transition: transform .5s var(--spring), opacity .35s; z-index: 50; }
+.ad-toast.show { opacity: 1; transform: translateX(-50%); }
+.ad-toast.bad { background: var(--red); }
+
+@media (max-width: 720px) {
+  .ad-stats { grid-template-columns: repeat(2, 1fr); }
+  .ad-tile b { font-size: 26px; }
+  .ad-tools { width: 100%; }
+}
