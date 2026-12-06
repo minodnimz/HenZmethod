@@ -91,5 +91,8 @@ body.admin { background: var(--ash); }
 .ad-grid.four { grid-template-columns: repeat(4, 1fr); }
 .ad-wide { grid-column: 1 / -1; }
 .ad-sub-h { margin: 20px 0 10px; font-size: 14px; color: var(--ink2); }
+.ad-hint { margin: -4px 0 12px; font-size: 13px; }
+.ad-rate { max-width: 220px; margin-bottom: 4px; }
+.ad-cur { margin: 14px 0 8px; font-size: 13px; font-weight: 600; color: var(--ink2); }
 .ad-actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 @media (max-width: 720px) { .ad-grid, .ad-grid.four { grid-template-columns: 1fr 1fr; } }
