@@ -660,6 +660,7 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .am-out { display: block; width: 100%; margin-top: 2px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 13px; color: var(--ink); text-align: left; cursor: pointer; }
 .am-out:hover { background: rgba(0,0,0,.05); }
 .auth-msg.ok { background: rgba(30,140,70,.1); color: #1d6b3a; }
+.auth-note { display: block; margin-top: 4px; font-size: 12px; opacity: .8; }
 .btn.is-current { opacity: .55; cursor: default; pointer-events: none; }
 
 /* Pro: batch optimize */
