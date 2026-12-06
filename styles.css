@@ -129,8 +129,8 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .c-compare { left: 925px; top: 238px; width: 255px; }
 .c-phone { left: 1220px; top: 60px; width: 178px; }
 .shot { position: relative; background: radial-gradient(110% 70% at 30% 20%, #f0f0ee, #9b9b9f 45%, #3a3a3d 75%, #161618); }
-.shot.v { height: 250px; }
-.shot.v2 { height: 300px; border-radius: 22px; background: radial-gradient(90% 60% at 70% 30%, #e9e9e7, #6e6e72 55%, #1a1a1c); }
+.shot.v { height: 250px; background: #1a0d33 url(scene-city.svg) center/cover no-repeat; }
+.shot.v2 { height: 300px; border-radius: 22px; background: #070612 url(scene-drive.svg) center/cover no-repeat; }
 .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.45)); border-radius: inherit; }
 .badge-s { position: absolute; top: 10px; right: 10px; z-index: 1; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #fff; }
 .cap { position: absolute; left: 10px; bottom: 10px; z-index: 1; font-size: 11px; font-weight: 600; color: #fff; }
@@ -171,8 +171,11 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .sg small { display: block; font-size: 10px; color: var(--muted); }
 .sg b { font-size: 13px; }
 .halves { display: grid; grid-template-columns: 1fr 1fr; height: 150px; }
-.h { position: relative; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(0,0,0,.08) 14px 15px), radial-gradient(90% 90% at 50% 30%, #f1f1ef, #8d8d91 50%, #222224); }
-.h.blur::after { content: ""; position: absolute; inset: 0; backdrop-filter: blur(4px) brightness(.8); -webkit-backdrop-filter: blur(4px) brightness(.8); }
+.h { position: relative; overflow: hidden; background: #1a0d33; }
+.h::before { content: ""; position: absolute; inset: 0; background: url(scene-city.svg) 100% 60%/200% auto no-repeat; }
+.h:first-child::before { background-position: 0% 60%; }
+.h.blur::before { inset: -8px; filter: blur(3.5px) saturate(.55) brightness(.85) contrast(.9); }
+.h + .h { box-shadow: inset 1px 0 0 rgba(255,255,255,.7); }
 .h span { position: absolute; left: 8px; bottom: 8px; z-index: 1; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #fff; }
 .cap2 { margin: 0; padding: 12px 14px; font-size: 12px; font-weight: 600; }
 .c-phone .cc-in { background: var(--ink); border-radius: 30px; padding: 7px; }
@@ -655,3 +658,4 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .am-out { display: block; width: 100%; margin-top: 2px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 13px; color: var(--ink); text-align: left; cursor: pointer; }
 .am-out:hover { background: rgba(0,0,0,.05); }
 .auth-msg.ok { background: rgba(30,140,70,.1); color: #1d6b3a; }
+.btn.is-current { opacity: .55; cursor: default; pointer-events: none; }
