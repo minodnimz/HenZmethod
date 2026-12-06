@@ -732,3 +732,8 @@ h1 em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, 
 .am-until { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
 .pb-num dd span { white-space: nowrap; }
 @media (max-width: 420px) { .pay .auth-inner { padding: 32px 20px 24px; } .pay-bank > div { padding: 11px 12px; } }
+
+/* prices: LKR, filled from the admin settings; hidden until the real numbers are in (3 s fallback without JS) */
+.amt .cur, .pc b .cur { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-right: .3em; opacity: .7; }
+.prices-pending .amt, .prices-pending .per-note, .prices-pending [data-mini] { visibility: hidden; animation: price-late 0s 3s forwards; }
+@keyframes price-late { to { visibility: visible; } }
